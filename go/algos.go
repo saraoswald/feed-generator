@@ -14,10 +14,10 @@ type AlgoHandler func(ctx context.Context, db *Database, limit int, cursor strin
 
 // Algos maps feed rkeys to their handler implementations.
 var Algos = map[string]AlgoHandler{
-	"whats-alf": whatsAlf,
+	"manga-letterers": mangaLetterers,
 }
 
-func whatsAlf(ctx context.Context, db *Database, limit int, cursor string) (*bsky.FeedGetFeedSkeleton_Output, error) {
+func mangaLetterers(ctx context.Context, db *Database, limit int, cursor string) (*bsky.FeedGetFeedSkeleton_Output, error) {
 	var indexedAtCursor string
 	if cursor != "" {
 		// Cursor is a Unix timestamp in milliseconds (same as TS version).
